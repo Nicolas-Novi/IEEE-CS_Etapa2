@@ -1,0 +1,308 @@
+/* ==========================================================================
+   LAYOUT PRINCIPAL (GRID DASHBOARD)
+   ========================================================================== */
+.page-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO DE PRODUTOS
+   ========================================================================== */
+.products-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.products-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-rose-900);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* Mobile */
+  gap: 32px 24px;
+  /* Espaçamento: 32px vertical, 24px horizontal */
+}
+
+/* Tablet: 2 cards por linha */
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 3 cards por linha (quebra automaticamente para a próxima linha) */
+@media (min-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   CARD DO PRODUTO
+   ========================================================================== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Borda vermelha para item selecionado */
+.product-card.selected .product-image {
+  border-color: var(--color-primary-red);
+}
+
+/* --- BOTÕES DO CARD --- */
+.add-to-cart-button {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 44px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-rose-400);
+  border-radius: var(--border-radius-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-rose-900);
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.add-to-cart-button:hover {
+  border-color: var(--color-primary-red);
+  color: var(--color-primary-red);
+}
+
+.quantity-control-button {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 44px;
+  background-color: var(--color-primary-red);
+  border-radius: var(--border-radius-button);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.quantity-action-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.quantity-action-icon:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary-red);
+}
+
+/* --- INFORMAÇÕES DO PRODUTO --- */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+}
+
+.product-category {
+  font-size: 0.8125rem;
+  color: var(--color-rose-500);
+}
+
+.product-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-rose-900);
+}
+
+.product-price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-primary-red);
+}
+
+/* ==========================================================================
+   CARRINHO DE COMPRAS
+   ========================================================================== */
+.cart-container {
+  background-color: var(--color-white);
+  padding: 24px;
+  border-radius: var(--border-radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: start;
+}
+
+.cart-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary-red);
+}
+
+.cart-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-rose-100);
+}
+
+.cart-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cart-item-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-rose-900);
+}
+
+.cart-item-pricing {
+  display: flex;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.cart-item-quantity {
+  font-weight: 600;
+  color: var(--color-primary-red);
+}
+
+.cart-item-unit-price {
+  color: var(--color-rose-400);
+}
+
+.cart-item-total-price {
+  font-weight: 600;
+  color: var(--color-rose-500);
+}
+
+.cart-item-remove-button {
+  background: transparent;
+  border: 1px solid var(--color-rose-300);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-rose-300);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cart-item-remove-button:hover {
+  border-color: var(--color-rose-900);
+  color: var(--color-rose-900);
+}
+
+/* --- RESUMO DO CARRINHO --- */
+.cart-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-total-label {
+  font-size: 0.875rem;
+  color: var(--color-rose-900);
+}
+
+.cart-total-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-rose-900);
+}
+
+.carbon-neutral-badge {
+  background-color: var(--color-rose-50);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--color-rose-900);
+}
+
+.carbon-neutral-badge strong {
+  font-weight: 600;
+}
+
+.confirm-order-button {
+  width: 100%;
+  height: 52px;
+  background-color: var(--color-primary-red);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius-button);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.confirm-order-button:hover {
+  opacity: 0.9;
+}

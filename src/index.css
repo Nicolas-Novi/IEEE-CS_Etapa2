@@ -1,0 +1,30 @@
+:root {
+  --color-primary-red: #c73b0f;
+  --color-primary-green: #1ea575;
+  --color-rose-50: #fcf8f6;
+  --color-rose-100: #f5eeec;
+  --color-rose-300: #caabb0;
+  --color-rose-400: #ad8a85;
+  --color-rose-500: #87635a;
+  --color-rose-900: #260f08;
+  --color-white: #ffffff;
+
+  --font-family: 'Red Hat Text', sans-serif;
+  --border-radius-card: 12px;
+  --border-radius-button: 50px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Red Hat Text', sans-serif;
+  background-color: #fcf8f6;
+  color: #260f08;
+  margin: 0;
+  padding: 40px 24px;
+  min-height: 100vh;
+}
