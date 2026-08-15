@@ -36,7 +36,7 @@ function App() {
   return (
     <div className='page-container'>
       <section className="products-section">
-        <h1 className='products-tittle'>Desserts</h1>
+        <h1 className='products-title'>Desserts</h1>
         <div className="products-grid">
           {items.map((item) => (
             <Item
@@ -52,9 +52,11 @@ function App() {
           ))}
         </div>
       </section>
-      <section className="cart-container">
-
-      </section>
+      <Cart
+        cartQuant={cartQuant}
+        items={items}
+        onRemoveItem={handleRemoveItem}
+      />
     </div>
   )
 }
