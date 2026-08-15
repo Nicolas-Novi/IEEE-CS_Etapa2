@@ -2,10 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import Item from './components/Item'
 import Cart from './components/Cart'
+import OrderConfirmed from './components/OrderConfirmed'
 import items from './data.json'
 
 function App() {
   const [cartQuant, setCartQuant] = useState({})
+  const [orderConfirmed, setOrderConfirmed] = useState()
 
   const handleAddToCart = (itemName) => {
     setCartQuant((prev) => ({
@@ -33,6 +35,10 @@ function App() {
       return newCart
     })
   }
+
+  const handleNewOrder = (cartItems) => {
+    setCartQuant([])
+  }
   return (
     <div className='page-container'>
       <section className="products-section">
@@ -56,7 +62,14 @@ function App() {
         cartQuant={cartQuant}
         items={items}
         onRemoveItem={handleRemoveItem}
+        setOrderConfirmed={setOrderConfirmed}
       />
+      {orderConfirmed && <OrderConfirmed
+        setOrderConfirmed={setOrderConfirmed}
+        items={items}
+        cartQuant={cartQuant}
+        handleNewOrder={handleNewOrder}
+      />}
     </div>
   )
 }

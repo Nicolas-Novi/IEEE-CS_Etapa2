@@ -1,6 +1,7 @@
 import React from 'react'
 
-const Cart = ({ cartQuant, items, onRemoveItem }) => {
+
+const Cart = ({ cartQuant, items, onRemoveItem, setOrderConfirmed }) => {
     const cartItems = items.filter((item) => (cartQuant[item.name] || 0) > 0)
 
     let totalItems = 0
@@ -10,12 +11,6 @@ const Cart = ({ cartQuant, items, onRemoveItem }) => {
         totalItems += cartQuant[itemName]
     }
 
-    for (const item in items) {
-        const quant = cartQuant[item.name]
-        if (quant > 0) {
-            totalPrice += item.price * quant
-        }
-    }
     return (
         <aside className="cart-container">
             <h2 className="cart-title">Your Cart ({totalItems})</h2>
@@ -29,9 +24,9 @@ const Cart = ({ cartQuant, items, onRemoveItem }) => {
                         {cartItems.map((item) => {
                             const quant = cartQuant[item.name]
                             const itemTotal = item.price * quant
-
+                            totalPrice += itemTotal
                             return (
-                                <li key={item.name} className='cart-items'>
+                                <li key={item.name} className='cart-item'>
                                     <div className="cart-item-details">
                                         <span className="cart-item-name">{item.name}</span>
                                         <div className="cart-item-info">
@@ -44,20 +39,20 @@ const Cart = ({ cartQuant, items, onRemoveItem }) => {
                                         <button className="cart-remove-btn"
                                             onClick={() => onRemoveItem(item.name)}
                                             aria-label='Remove item'>
+                                            <img src="assets/images/icon-remove-item.svg" alt="" />
                                         </button>
                                     </div>
                                 </li>
-
                             )
                         })}
                     </ul>
-                    <div className="cart-sumary">
-                        <div className="order-total">
-                            <span>Order total</span>
+                    <div className="cart-summary">
+                        <div className="cart-total-row">
+                            <span className='cart-total-label'>Order total</span>
                             <strong className="cart-total-price">${totalPrice.toFixed(2)}</strong>
                         </div>
                         <button className="confirm-order-btn"
-                            onClick={() => { }}>Confirm Order
+                            onClick={() => setOrderConfirmed(true)}>Confirm Order
                         </button>
                     </div>
                 </div>
