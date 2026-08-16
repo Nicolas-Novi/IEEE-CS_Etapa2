@@ -9,7 +9,7 @@ const Item = (props) => {
                 <img src={props.image.desktop} alt={props.name} className='product-image' />
                 {!isSelected ? (
                     <button className="add-to-cart-button" onClick={() => props.addToCart(props.name)}>
-                        <img src="../../public/assets/images/icon-add-to-cart.svg" alt="Adicionar ao carrinho" />
+                        <img src="assets/images/icon-add-to-cart.svg" alt="Adicionar ao carrinho" />
                         Add to Cart
                     </button>
                 ) :

@@ -16,6 +16,7 @@ const Cart = ({ cartQuant, items, onRemoveItem, setOrderConfirmed }) => {
             <h2 className="cart-title">Your Cart ({totalItems})</h2>
             {cartItems.length === 0 ? (
                 <div className="cart-empty">
+                    <img src="assets/images/illustration-empty-cart.svg" alt="" />
                     <p>Your added items will appear here</p>
                 </div>
             ) : (
@@ -50,6 +51,10 @@ const Cart = ({ cartQuant, items, onRemoveItem, setOrderConfirmed }) => {
                         <div className="cart-total-row">
                             <span className='cart-total-label'>Order total</span>
                             <strong className="cart-total-price">${totalPrice.toFixed(2)}</strong>
+                        </div>
+                        <div className="carbon-neutral-badge">
+                            <img src="assets/images/icon-carbon-neutral.svg" alt="" />
+                            This is a <strong>carbon-neutral</strong> delivery
                         </div>
                         <button className="confirm-order-btn"
                             onClick={() => setOrderConfirmed(true)}>Confirm Order

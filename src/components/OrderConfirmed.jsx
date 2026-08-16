@@ -20,7 +20,7 @@ const OrderConfirmed = ({ setOrderConfirmed, cartQuant, items, handleNewOrder })
                             totalPrice += itemTotal
 
                             return (
-                                <li className="item">
+                                <li key={item.name} className="item">
                                     <img src={item.image.thumbnail} alt={item.name} className="item-thumb" />
 
                                     <div className="item-details">
